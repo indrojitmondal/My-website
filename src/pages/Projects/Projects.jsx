@@ -19,8 +19,15 @@ const Projects = () => {
     const [dsStatus, setDsStatus]=useState(false);
     const [algorithmStatus, setAlgorithmStatus]=useState(false);
     const [allStatus, setAllStatus]=useState(true);
-
+    const scrollToTop = () => {
+        window.scrollTo({
+          top: 0,
+          behavior: "auto",
+        });
+      };
     const webChecker= ()=>{
+
+        scrollToTop();
         setWebStatus(true);
         setMobileAppStatus(false);
         setGameStatus(false);
@@ -30,6 +37,7 @@ const Projects = () => {
        
     }
     const mobileAppChecker= ()=>{
+        scrollToTop();
         setWebStatus(false);
         setMobileAppStatus(true);
         setGameStatus(false);
@@ -40,6 +48,7 @@ const Projects = () => {
        
     }
     const gameChecker= ()=>{
+        scrollToTop();
         setWebStatus(false);
         setMobileAppStatus(false);
         setGameStatus(true);
@@ -48,6 +57,7 @@ const Projects = () => {
         setAllStatus(false);
     }
     const dsChecker= ()=>{
+        scrollToTop();
         setWebStatus(false);
         setMobileAppStatus(false);
         setGameStatus(false);
@@ -56,6 +66,7 @@ const Projects = () => {
         setAllStatus(false);
     }
     const algorithmChecker= ()=>{
+        scrollToTop();
         setWebStatus(false);
         setMobileAppStatus(false);
         setGameStatus(false);
@@ -64,6 +75,7 @@ const Projects = () => {
         setAllStatus(false);
     }
     const allChecker=()=>{
+        scrollToTop();
         setWebStatus(false);
         setMobileAppStatus(false);
         setGameStatus(false);
