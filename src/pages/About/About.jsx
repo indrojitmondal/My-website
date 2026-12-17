@@ -87,7 +87,7 @@ const About = () => {
   return (
     <div className="min-h-screen overflow-hidden">
       <Helmet>
-        <title>Indrojit Mondal | Software Engineer | Entrepreneur</title>
+        <title>Indrojit Mondal</title>
         <meta
           name="description"
           content="Indrojit Mondal — Software Engineer, Programmer and Entrepreneur."

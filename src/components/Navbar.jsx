@@ -31,7 +31,7 @@ const Navbar = () => {
 
           {/* Desktop Nav */}
           <div className="hidden lg:flex gap-7 text-[15px]">
-            {["/", "/about", "/projects", "/services", "/blogs", "/contact"].map((path, i) => (
+            {["/", "/about", "/projects", "/services", "/blogs", "/myDocuments", "/contact"].map((path, i) => (
               <NavLink
                 key={path}
                 to={path}

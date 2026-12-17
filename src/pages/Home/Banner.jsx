@@ -18,7 +18,7 @@ const Banner = () => {
                             <h1 className="font-medium text-4xl text-primary pt-4">Indrojit Mondal</h1>
 
                             <h3 className="py-3 font-medium text-2xl">
-                                Programmer | Software Engineer | Entrepreneur 
+                            AI Engineer | Software Engineer | Network Enthusiast | Entrepreneur Mindset
                             </h3>
 
                             <div className="flex gap-3 justify-center pb-4 text-xl">
