@@ -1,9 +1,11 @@
 import React from 'react';
 import webImage from '../../images/web-development/web.jpg'
+import networkingImage from '../../images/Networking/networking.png'
 import mlImage from '../../images/ml.jpg'
 import mobileAppImage from '../../images/mobileApp.jpg'
 import roboticsImage from '../../images/machine-learning/ml.png'
 import devOppImage from '../../images/DevOps Engineering/devOps.png'
+
 import cyberSecurityImage from '../../images/CyberSecurity/cs.png'
 import { Link } from 'react-router-dom';
 const WhatIWorkOn = () => {
@@ -11,10 +13,24 @@ const WhatIWorkOn = () => {
         <div>
             <section id="work" className="mt-8 w-11/12 lg:w-10/12 mx-auto">
                 <h1 className="font-bold text-center text-2xl md:text-3xl py-5">
-                    What He Works On
+                    Working Interests
                 </h1>
 
                 <div className="mt-6 grid grid-cols-1 md:grid-cols-2 p-4 border border-gray-300 rounded-xl items-center gap-4">
+                   
+                   {/* Networking */}
+                   <div className="hover:rotate-1 flex flex-col border border-gray-300 rounded-lg">
+                            <h1 className="text-xl font-bold text-center text-primary p-3">
+                                Networking
+                            </h1>
+                            <img
+                                src={networkingImage}
+                                className="object-cover w-full"
+                                alt="Networking"
+                            />
+                        </div>
+
+                   
                     {/* Web */}
                     <a href="#webApp">
                         <div className="hover:rotate-1 flex flex-col border border-gray-300 rounded-lg">
@@ -29,7 +45,7 @@ const WhatIWorkOn = () => {
                         </div>
                     </a>
 
-                    {/* Machine Learning */}
+                    {/* Machine Learning
                     <div className="hover:rotate-1 flex flex-col border border-gray-300 rounded-lg">
                         <h1 className="text-xl font-bold text-center text-primary p-3">
                             Machine Learning
@@ -39,7 +55,7 @@ const WhatIWorkOn = () => {
                             className="object-cover w-full"
                             alt="Machine Learning"
                         />
-                    </div>
+                    </div> */}
 
                     {/* Mobile App */}
                     <a href='#mobileApp'>
@@ -55,7 +71,7 @@ const WhatIWorkOn = () => {
                     </div>
                     </a>
 
-                    {/* Robotics */}
+                    {/* Robotics
                     <div className="hover:rotate-1 flex flex-col border border-gray-300 rounded-lg">
                         <h1 className="text-xl font-bold text-center text-primary p-3">
                             Robotics
@@ -65,9 +81,9 @@ const WhatIWorkOn = () => {
                             className="object-cover w-full"
                             alt="Robotics"
                         />
-                    </div>
+                    </div> */}
 
-                    {/* DevOps */}
+                    {/* DevOps
                     <div className="hover:rotate-1 flex flex-col border border-gray-300 rounded-lg">
                         <h1 className="text-xl font-bold text-center text-primary p-3">
                             DevOps Engineering
@@ -77,7 +93,7 @@ const WhatIWorkOn = () => {
                             className="object-cover w-full"
                             alt="DevOps Engineering"
                         />
-                    </div>
+                    </div> */}
 
                     {/* Cybersecurity */}
                     <div className="hover:rotate-1 flex flex-col border border-gray-300 rounded-lg">

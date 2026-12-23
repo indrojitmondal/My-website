@@ -67,11 +67,7 @@ export const router = createBrowserRouter([
         element: <Contact />,
       },
 
-      // My Documents Login Page
-      {
-        path: "/myDocuments",
-        element: <MyDocuments />,
-      },
+     
 
       
      

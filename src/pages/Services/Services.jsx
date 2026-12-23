@@ -1,147 +1,359 @@
-import React from 'react';
-import HireMe from '../Home/HireMe';
+import React, { useMemo, useState } from "react";
+import { Helmet } from "react-helmet-async";
+import HireMe from "../Home/HireMe";
 
-import servicesImage from '../../icon/Layer_1.png'
-import HTMLImage from '../../icon/html.png'
-import CSSImage from '../../icon/css.png'
-import ReactImage from '../../icon/react.png'
-import JSImage from '../../icon/js.png'
-import NodeJSImage from '../../icon/nodejs.png'
-import MongoDBImage from '../../icon/mongodb.png'
-import FigmaImage from '../../icon/figma.png'
-import Group3Image from '../../icon/Group 3.png'
-import PixsoImage from '../../icon/pixso.jpeg'
-import { Helmet } from 'react-helmet-async';
 const Services = () => {
-    return (
-        <div>
-             <Helmet>
-              <title>Services – Indrojit Mondal </title>
-              </Helmet>
-            <section className="">
-                <div className="w-11/12 md:w-10/12 mx-auto text-center flex flex-col lg:flex-row gap-8 pt-9 md:px-14 pb-9">
-                    <img
-                        src={servicesImage}
-                        className="block mx-auto md:ml-0 md:mr-0 h-40 w-40"
-                        alt=""
-                    />
-                    <div className="text-center">
-                        <h1 className=" font-bold text-primary pt-5">
-                            <span className="text-primary font-bold">HIS</span> SERVICES
-                        </h1>
-                        <p className=" text-justify text-base ">
-                            As a dedicated web developer and problem solver, He offers a range of
-                            services tailored to meet your digital needs. From creating responsive
-                            and visually appealing websites using modern front-end technologies to
-                            solving complex <span className="">programming challenges, He is committed
-                                to delivering high-quality solutions. </span>
-                        </p>
-                    </div>
-                </div>
-                <hr className=" md:hidden border-gray-400" />
-            </section>
+  const [activeCategory, setActiveCategory] = useState("All");
 
-            <div className="bg-white">
-                <main className="w-11/12 md:w-10/12 mx-auto pt-4 pb-8 px-4 bg-white border border-primary rounded-md">
-                    <div className="w-11/12 mx-auto mt-3 md:mt-5 ">
-                        {/* card1 container */}
-                        <div className="">
-                            {/* heading */}
-                            <div className="">
-                                <div className="w-10/12 mx-auto">
-                                    <h1 className=" text-center font-bold text-lg text-primary ">
-                                        Web Application Development
-                                    </h1>
-                                    <p className="text-center text-base py-2">
-                                        Web app development involves creating interactive apps for browsers
-                                        using React.js for the front end, and back-end tech like
-                                        Node.js. It's key for modern businesses.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+  const categories = [
+    "All",
+    "AI & Automation",
+    "Networking & Security",
+    "Web & Systems",
+  ];
 
-                    <div className="web mt-4 space-y-5">
-                        <div className="frontEnd">
-                            <h3 className="text-primary text-lg text-bold ">Frontend Development</h3>
-                            <div className=" grid grid-cols-1 md:grid-cols-2 ">
-                                <div className="pt-2 pl-4 text-justify text-base">
-                                    <h2>✓ He develops the user interface.</h2>
-                                    <h2>✓ Web page development.</h2>
-                                    <h2>✓ Understanding of React.js with HTML, CSS, JavaScript.</h2>
-                                    <h2>✓ Experience with JavaScript frameworks React.</h2>
-                                    <h2>✓ Familiarity with browser developer tools.</h2>
-                                    <h2>✓ Understanding of responsive design principles.</h2>
-                                    <h2>✓ Experience with version control systems such as Git</h2>
-                                </div>
+  const services = [
+    {
+      id: "ai-workflows",
+      category: "AI & Automation",
+      icon: "fa-solid fa-brain",
+      title: "Applied AI & LLM Integration",
+      tagline: "Practical intelligence embedded into real workflows",
+      description:
+        "Design and integrate retrieval-augmented pipelines, assistants, and automated triage tools that reduce manual effort while keeping outputs grounded and auditable.",
+      deliverables: [
+        "RAG & knowledge-base architecture",
+        "Prompt & evaluation workflows",
+        "API integration with existing apps",
+      ],
+      engagement: "Project or Advisory",
+      accent: "from-primary/15 to-secondary/10",
+    },
+    {
+      id: "network-design",
+      category: "Networking & Security",
+      icon: "fa-solid fa-network-wired",
+      title: "Network Architecture & Troubleshooting",
+      tagline: "Predictable routing, segmentation, and uptime",
+      description:
+        "Plan, audit, and diagnose IP addressing, VLANs, routing policies, DNS/DHCP behavior, and latency bottlenecks for campus, lab, or cloud-connected environments.",
+      deliverables: [
+        "Subnetting & topology blueprints",
+        "Packet-level root-cause analysis",
+        "Redundancy & failover reviews",
+      ],
+      engagement: "Audit or Build",
+      accent: "from-secondary/15 to-accent/10",
+    },
+    {
+      id: "security-hardening",
+      category: "Networking & Security",
+      icon: "fa-solid fa-shield-halved",
+      title: "Perimeter & Access Hardening",
+      tagline: "Defense-in-depth without slowing teams down",
+      description:
+        "Harden edge services, firewall rules, TLS/VPN access paths, and authentication boundaries to shrink exposure across internal tools and public endpoints.",
+      deliverables: [
+        "Firewall & least-privilege review",
+        "Auth, token & CORS hygiene",
+        "Incident readiness checklist",
+      ],
+      engagement: "Security Review",
+      accent: "from-accent/15 to-primary/10",
+    },
+    {
+      id: "fullstack-web",
+      category: "Web & Systems",
+      icon: "fa-solid fa-layer-group",
+      title: "Full-Stack Web Applications",
+      tagline: "Responsive interfaces backed by clean APIs",
+      description:
+        "Build maintainable React and Node.js applications with structured state, REST APIs, database modeling, and deployment-ready configuration.",
+      deliverables: [
+        "React & Tailwind/DaisyUI frontends",
+        "Node.js / Express & MongoDB APIs",
+        "Performance & mobile responsiveness",
+      ],
+      engagement: "End-to-End Build",
+      accent: "from-primary/15 to-accent/10",
+    },
+    {
+      id: "automation-ops",
+      category: "AI & Automation",
+      icon: "fa-solid fa-gears",
+      title: "Workflow & Telemetry Automation",
+      tagline: "Scripts, webhooks, and repeatable pipelines",
+      description:
+        "Automate repetitive reporting, log collection, health checks, and CI/CD steps so engineering teams catch regressions before users do.",
+      deliverables: [
+        "Scheduled jobs & webhook bridges",
+        "Git-based deployment workflows",
+        "Alerting & documentation",
+      ],
+      engagement: "Sprint Based",
+      accent: "from-secondary/15 to-primary/10",
+    },
+    {
+      id: "mentorship-ict",
+      category: "Web & Systems",
+      icon: "fa-solid fa-chalkboard-user",
+      title: "Technical Training & Code Reviews",
+      tagline: "Clear CS, networking, and coding guidance",
+      description:
+        "Structured walkthroughs, architecture reviews, and hands-on ICT/CS mentoring covering algorithms, web fundamentals, and practical system design.",
+      deliverables: [
+        "PR & architecture critiques",
+        "Custom workshop outlines",
+        "Problem-solving roadmaps",
+      ],
+      engagement: "Sessions or Retainer",
+      accent: "from-accent/15 to-secondary/10",
+    },
+  ];
 
-                                <div className="flex justify-end gap-4 h-24">
-                                    <img className="w-[95px]" src={HTMLImage} alt="" />
-                                    <img className="w-[95px]" src={CSSImage} alt="" />
-                                    <img className="w-[95px]" src={ReactImage}alt="" />
-                                </div>
-                            </div>
-                        </div>
+  const processSteps = [
+    {
+      step: "01",
+      title: "Scope & Constraints",
+      text: "Clarify goals, traffic profiles, security boundaries, and existing stack before writing code or changing configs.",
+    },
+    {
+      step: "02",
+      title: "Architecture Draft",
+      text: "Map data flows, failure modes, and milestones so every trade-off is visible upfront.",
+    },
+    {
+      step: "03",
+      title: "Iterative Delivery",
+      text: "Ship working increments with verification, edge-case testing, and clear commit history.",
+    },
+    {
+      step: "04",
+      title: "Handover & Docs",
+      text: "Provide runbooks, environment notes, and clean handover so your team owns the system.",
+    },
+  ];
 
-                        <div className="backend">
-                            <h3 className="text-primary text-lg text-bold">Backend Development</h3>
-                            <div className=" grid grid-cols-1 md:grid-cols-2 justify-between">
-                                <div className="pt-2 pl-4 text-justify text-base">
-                                    <h2>✓ Create Server From scratch with NodeJS and ExpressJS.</h2>
-                                    <h2>✓ With In Database Management system - MongoDB.</h2>
-                                    <h2>✓ Understanding of RESTful API design principles.</h2>
-                                    <h2>✓ Knowledge of server-side caching,and performance.</h2>
-                                    <h2>✓ MongoDB CRUD Operations.</h2>
-                                    <h2>✓ Enable Data security With JWT(JSON Web Token).</h2>
-                                    <h2>✓ Work with Environment Variables.</h2>
-                                    <h2>✓ NodeJS login authentication.</h2>
-                                </div>
+  const filteredServices = useMemo(() => {
+    if (activeCategory === "All") return services;
+    return services.filter((item) => item.category === activeCategory);
+  }, [activeCategory]);
 
-                                <div className="flex justify-end gap-4 h-24">
-                                    <img className="w-[95px]" src={JSImage} alt="" />
-                                    <img className="w-[95px]" src={NodeJSImage} alt="" />
-                                    <img className="w-[95px]" src={MongoDBImage} alt="" />
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="UI/UX ">
-                            <h3 className="text-primary text-lg text-bold">UI/UX Design</h3>
-                            <div className="grid grid-cols-1 md:grid-cols-2 ">
-                                <div className="pt-2 pl-4 text-lg ">
-                                    <h2>
-                                        ✓ Familiarity with design software such as Figma, Pixso, Abode XD
-                                    </h2>
-                                    <h2>
-                                        ✓ Understanding of user-centered design principles and user
-                                        experience (UX) design
-                                    </h2>
-                                    <h2>✓ Understanding of responsive design principles</h2>
-                                    <h2>
-                                        ✓ Knowledge of typography, color theory, and layout principles
-                                    </h2>
-                                    <h2>
-                                        ✓ Experience with user research and testing methodologies.
-                                    </h2>
-                                    <h2>
-                                        ✓ Strong attention to detail and ability to iterate on designs
-                                        based on feedback.
-                                    </h2>
-                                </div>
-                                <div className="flex justify-end gap-4 h-24">
-                                    <img className="w-[95px]" src={FigmaImage} alt="" />
-                                    <img className="w-[95px]" src={Group3Image} alt="" />
-                                    <img className="w-[95px]" src={PixsoImage} alt="" />
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </main>
-            </div>
-            <HireMe></HireMe>
-        </div>
+  const buildMailtoLink = (serviceTitle) => {
+    const subject = encodeURIComponent(`Inquiry: ${serviceTitle}`);
+    const body = encodeURIComponent(
+      `Hi Indrojit,\n\nI would like to discuss "${serviceTitle}".\n\nProject summary:\nTimeline:\n`
     );
+    return `mailto:indro.cse.bu@gmail.com?subject=${subject}&body=${body}`;
+  };
+
+  return (
+    <div className="min-h-screen overflow-hidden bg-base-100 text-base-content">
+      <Helmet>
+        <title>Services | Indrojit Mondal — AI &amp; Network Engineer</title>
+        <meta
+          name="description"
+          content="Services by Indrojit Mondal: Applied AI integration, computer networking, security hardening, full-stack web engineering, and technical mentoring."
+        />
+        <link rel="canonical" href="https://indrojit.vercel.app/services" />
+      </Helmet>
+
+      {/* =====================================================
+          HERO
+      ====================================================== */}
+      <section className="relative">
+        <div
+          className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-primary/15 blur-3xl"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-24 top-24 h-96 w-96 rounded-full bg-secondary/15 blur-3xl"
+          aria-hidden="true"
+        />
+
+        <div className="relative mx-auto w-11/12 max-w-7xl py-16 text-center md:py-24">
+          <p className="text-xs font-bold uppercase tracking-[0.35em] text-primary">
+            Capabilities
+          </p>
+          <h1 className="mt-3 text-4xl font-black tracking-tight md:text-6xl">
+            Engineering{" "}
+            <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+              Services
+            </span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 opacity-75">
+            Practical support across applied AI workflows, network reliability,
+            and full-stack web systems—built for clarity, maintainability, and
+            real-world constraints.
+          </p>
+
+          {/* Filter Tabs */}
+          <div
+            className="mt-10 flex flex-wrap justify-center gap-2.5"
+            role="tablist"
+            aria-label="Service categories"
+          >
+            {categories.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCategory(category)}
+                  className={`btn btn-sm rounded-full px-5 transition duration-200 md:btn-md ${
+                    isActive
+                      ? "btn-primary shadow-md shadow-primary/25"
+                      : "btn-outline border-base-300 hover:border-primary"
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================
+          SERVICES GRID
+      ====================================================== */}
+      <section className="mx-auto w-11/12 max-w-7xl pb-24">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {filteredServices.map((service) => (
+            <article
+              key={service.id}
+              className="group flex flex-col justify-between rounded-3xl border border-base-300 bg-base-200/35 p-7 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-xl"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-4">
+                  <div
+                    className={`flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-br ${service.accent} text-xl text-primary ring-1 ring-primary/15`}
+                  >
+                    <i className={service.icon} aria-hidden="true" />
+                  </div>
+                  <span className="badge badge-outline badge-sm border-base-300 py-3 font-medium opacity-80">
+                    {service.engagement}
+                  </span>
+                </div>
+
+                <p className="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-primary">
+                  {service.category}
+                </p>
+                <h2 className="mt-1.5 text-2xl font-bold">{service.title}</h2>
+                <p className="mt-1 text-sm font-medium opacity-60">
+                  {service.tagline}
+                </p>
+
+                <p className="mt-4 text-sm leading-7 opacity-80">
+                  {service.description}
+                </p>
+
+                <ul className="mt-6 space-y-2.5 border-t border-base-300/80 pt-5 text-sm">
+                  {service.deliverables.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <i
+                        className="fa-solid fa-check mt-1 text-xs text-primary"
+                        aria-hidden="true"
+                      />
+                      <span className="opacity-80">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-7 pt-2">
+                <a
+                  href={buildMailtoLink(service.title)}
+                  className="btn btn-outline btn-sm w-full rounded-xl border-base-300 transition group-hover:btn-primary md:btn-md"
+                >
+                  Request Scope
+                  <i
+                    className="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* =====================================================
+          HOW WE WORK
+      ====================================================== */}
+      <section className="border-y border-base-300/70 bg-base-200/40 py-24">
+        <div className="mx-auto w-11/12 max-w-7xl">
+          <div className="mb-14 text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-primary">
+              Process
+            </p>
+            <h2 className="mt-3 text-3xl font-black md:text-5xl">
+              How engagements run
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl opacity-65">
+              A straightforward four-step workflow designed to keep scope,
+              risk, and communication predictable.
+            </p>
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {processSteps.map(({ step, title, text }) => (
+              <div
+                key={step}
+                className="rounded-3xl border border-base-300 bg-base-100 p-6 shadow-sm"
+              >
+                <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-3xl font-black text-transparent">
+                  {step}
+                </span>
+                <h3 className="mt-4 text-lg font-bold">{title}</h3>
+                <p className="mt-2 text-sm leading-6 opacity-70">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================
+          CTA BANNER
+      ====================================================== */}
+      <section className="mx-auto w-11/12 max-w-7xl py-20">
+        <div className="relative overflow-hidden rounded-3xl border border-primary/25 bg-gradient-to-r from-primary/15 via-secondary/10 to-accent/15 p-8 text-center md:p-12">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-primary">
+            Custom engagements
+          </p>
+          <h2 className="mt-3 text-3xl font-black md:text-4xl">
+            Need a tailored setup or technical second opinion?
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl opacity-75">
+            Share your current architecture, bottleneck, or target outcome and
+            we can map out a practical next step.
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-4">
+            <a
+              href="mailto:indro.cse.bu@gmail.com?subject=Project%20Consultation"
+              className="btn btn-primary rounded-xl px-7 shadow-lg shadow-primary/25"
+            >
+              <i className="fa-solid fa-envelope" aria-hidden="true" />
+              Start a Conversation
+            </a>
+            <a
+              href="https://wa.me/8801966796110"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline rounded-xl px-7"
+            >
+              <i className="fa-brands fa-whatsapp" aria-hidden="true" />
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <HireMe />
+    </div>
+  );
 };
 
 export default Services;
